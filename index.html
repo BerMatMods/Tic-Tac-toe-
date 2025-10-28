@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XO con Mi Amor 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #e0f7ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de galaxia con partículas */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -2;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 4s) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      margin: 20px 0;
+      color: #a0e7ff;
+      text-shadow: 0 0 15px #4cc9f0, 0 0 30px #4361ee;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    #status {
+      font-size: 1.6rem;
+      margin: 20px 0;
+      min-height: 2rem;
+      color: #ffccf9;
+      text-shadow: 0 0 10px #ff75c3;
+    }
+
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px auto;
+      max-width: 320px;
+    }
+
+    .cell {
+      aspect-ratio: 1;
+      background: rgba(10, 15, 30, 0.7);
+      border: 2px solid #4cc9f0;
+      border-radius: 16px;
+      font-size: 3.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+    }
+
+    .cell:hover {
+      background: rgba(20, 30, 60, 0.9);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
+    }
+
+    .cell.x { color: #ff75c3; text-shadow: 0 0 15px #ff75c3; }
+    .cell.o { color: #4cc9f0; text-shadow: 0 0 15px #4cc9f0; }
+
+    #restart {
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: transparent;
+      color: #a0e7ff;
+      border: 2px solid #4cc9f0;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+    }
+
+    #restart:hover {
+      background: rgba(76, 201, 240, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(76, 201, 240, 0.8);
+    }
+
+    .credits {
+      margin-top: 40px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #ffd166;
+      text-shadow: 0 0 10px #ffd166;
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 2.2rem; }
+      .cell { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <h1>❤️ XO con Mi Amor 💙</h1>
+    <div id="status">Esperando a tu amor... 💫</div>
+    <div id="board"></div>
+    <button id="restart">✨ Reiniciar Juego</button>
+    <div class="credits">By: 仙女BerMat_Code仙女</div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // Generar estrellas de fondo
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.setProperty('--dur', (Math.random() * 5 + 3) + 's');
+      star.style.animationDelay = Math.random() * 5 + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // 🔑 Tu configuración de Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1xrGdxOciN6qTaVRsKWsj_9-JPF0dn2U",
+      authDomain: "bermatmods.firebaseapp.com",
+      projectId: "bermatmods",
+      storageBucket: "bermatmods.firebasestorage.app",
+      messagingSenderId: "344245259577",
+      appId: "1:344245259577:web:d2535d593fc17e8e242ce8",
+      measurementId: "G-H6QBBS25G9"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const gameRef = db.ref('games/xo-anthzz-love');
+
+    let playerId = localStorage.getItem('playerId') || 'P' + Math.random().toString(36).substr(2, 9);
+    localStorage.setItem('playerId', playerId);
+
+    // Emojis personalizados
+    const SYMBOLS = { X: '❤️', O: '💙' };
+
+    let gameState = {
+      board: Array(9).fill(null),
+      currentPlayer: 'X',
+      winner: null,
+      players: { X: null, O: null }
+    };
+
+    function render() {
+      const boardEl = document.getElementById('board');
+      boardEl.innerHTML = '';
+      gameState.board.forEach((cell, i) => {
+        const div = document.createElement('div');
+        div.className = 'cell ' + (cell ? cell.toLowerCase() : '');
+        div.textContent = cell ? SYMBOLS[cell] : '';
+        div.onclick = () => makeMove(i);
+        boardEl.appendChild(div);
+      });
+
+      const statusEl = document.getElementById('status');
+      if (gameState.winner) {
+        if (gameState.winner === 'tie') {
+          statusEl.textContent = '¡Empate, mi amor! 💫';
+        } else {
+          const winnerEmoji = SYMBOLS[gameState.winner];
+          statusEl.textContent = `${winnerEmoji} ¡Ganaste, mi vida! 🌟`;
+        }
+      } else {
+        const currentEmoji = SYMBOLS[gameState.currentPlayer];
+        statusEl.textContent = `Turno de: ${currentEmoji}`;
+      }
+    }
+
+    function makeMove(index) {
+      if (gameState.board[index] || gameState.winner) return;
+
+      if (!gameState.players.X) {
+        gameState.players.X = playerId;
+      } else if (!gameState.players.O) {
+        gameState.players.O = playerId;
+      }
+
+      const mySymbol = gameState.players.X === playerId ? 'X' : gameState.players.O === playerId ? 'O' : null;
+      if (mySymbol !== gameState.currentPlayer) return;
+
+      gameState.board[index] = gameState.currentPlayer;
+      checkWinner();
+      if (!gameState.winner) {
+        gameState.currentPlayer = gameState.currentPlayer === 'X' ? 'O' : 'X';
+      }
+
+      gameRef.set(gameState);
+    }
+
+    function checkWinner() {
+      const win = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+      ];
+      for (const [a,b,c] of win) {
+        if (gameState.board[a] && gameState.board[a] === gameState.board[b] && gameState.board[a] === gameState.board[c]) {
+          gameState.winner = gameState.board[a];
+          return;
+        }
+      }
+      if (gameState.board.every(cell => cell !== null)) {
+        gameState.winner = 'tie';
+      }
+    }
+
+    gameRef.on('value', (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        gameState = data;
+        render();
+      } else {
+        gameRef.set(gameState);
+      }
+    });
+
+    document.getElementById('restart').onclick = () => {
+      const reset = {
+        board: Array(9).fill(null),
+        currentPlayer: 'X',
+        winner: null,
+        players: { X: null, O: null }
+      };
+      gameRef.set(reset);
+    };
+
+    render();
+  </script>
+</body>
+</html>
