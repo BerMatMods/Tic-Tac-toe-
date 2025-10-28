@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>XO con Mi Amor 💖</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <title>XO en Vivo 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -13,80 +13,55 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background: #000;
+      font-family: 'Quicksand', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
       color: #e0f7ff;
       min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Fondo de galaxia con partículas */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-      z-index: -2;
-    }
-
-    .stars {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: -1;
-    }
-    .star {
-      position: absolute;
-      background: white;
-      border-radius: 50%;
-      animation: twinkle var(--dur, 4s) infinite ease-in-out;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; }
-      50% { opacity: 1; }
-    }
-
-    .container {
-      max-width: 500px;
-      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
       text-align: center;
+      overflow-x: hidden;
     }
 
     h1 {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.8rem;
-      margin: 20px 0;
-      color: #a0e7ff;
-      text-shadow: 0 0 15px #4cc9f0, 0 0 30px #4361ee;
-      animation: float 3s ease-in-out infinite;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #a0e7ff, #4cc9f0, #7209b7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 10px rgba(100, 200, 255, 0.3);
+      animation: glow 2s infinite alternate;
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #a0e7ff, 0 0 20px #4cc9f0; }
+      to { text-shadow: 0 0 15px #4cc9f0, 0 0 30px #7209b7; }
     }
 
     #status {
-      font-size: 1.6rem;
+      font-size: 1.4rem;
       margin: 20px 0;
-      min-height: 2rem;
-      color: #ffccf9;
-      text-shadow: 0 0 10px #ff75c3;
+      min-height: 28px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(176, 224, 255, 0.7);
     }
 
     #board {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin: 20px auto;
       max-width: 320px;
+      margin: 20px auto;
     }
 
     .cell {
       aspect-ratio: 1;
-      background: rgba(10, 15, 30, 0.7);
+      background: rgba(10, 15, 40, 0.7);
       border: 2px solid #4cc9f0;
       border-radius: 16px;
       font-size: 3.2rem;
@@ -95,83 +70,73 @@
       justify-content: center;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+      box-shadow: 0 0 12px rgba(76, 201, 240, 0.2);
     }
 
-    .cell:hover {
-      background: rgba(20, 30, 60, 0.9);
+    .cell:hover:not(.filled) {
+      background: rgba(30, 40, 90, 0.9);
       transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
+      box-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
     }
 
-    .cell.x { color: #ff75c3; text-shadow: 0 0 15px #ff75c3; }
-    .cell.o { color: #4cc9f0; text-shadow: 0 0 15px #4cc9f0; }
+    .cell.filled {
+      cursor: default;
+      animation: popIn 0.4s ease-out;
+    }
 
-    #restart {
-      margin-top: 20px;
-      padding: 12px 30px;
-      background: transparent;
-      color: #a0e7ff;
-      border: 2px solid #4cc9f0;
-      border-radius: 30px;
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    button#restart {
+      padding: 12px 28px;
+      background: linear-gradient(90deg, #4361ee, #3a0ca3);
+      color: white;
+      border: none;
+      border-radius: 50px;
       font-size: 1.1rem;
+      font-weight: 600;
       cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
       transition: all 0.3s;
-      font-family: 'Poppins', sans-serif;
-      box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
     }
 
-    #restart:hover {
-      background: rgba(76, 201, 240, 0.2);
-      transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(76, 201, 240, 0.8);
+    button#restart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.6);
     }
 
-    .credits {
-      margin-top: 40px;
-      font-family: 'Dancing Script', cursive;
-      font-size: 1.4rem;
+    .waiting {
       color: #ffd166;
-      text-shadow: 0 0 10px #ffd166;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
     }
 
     @media (max-width: 400px) {
-      h1 { font-size: 2.2rem; }
       .cell { font-size: 2.6rem; }
+      h1 { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
-  <div class="stars" id="stars"></div>
-
-  <div class="container">
-    <h1>❤️ XO con Mi Amor 💙</h1>
-    <div id="status">Esperando a tu amor... 💫</div>
-    <div id="board"></div>
-    <button id="restart">✨ Reiniciar Juego</button>
-    <div class="credits">By: 仙女BerMat_Code仙女</div>
-  </div>
+  <h1>❤️ XO en Vivo 💖</h1>
+  <div id="status" class="waiting">Esperando a tu amor... 💫</div>
+  <div id="board"></div>
+  <button id="restart">🔄 Reiniciar</button>
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    // Generar estrellas de fondo
-    const starsContainer = document.getElementById('stars');
-    for (let i = 0; i < 120; i++) {
-      const star = document.createElement('div');
-      star.classList.add('star');
-      star.style.left = Math.random() * 100 + 'vw';
-      star.style.top = Math.random() * 100 + 'vh';
-      star.style.width = Math.random() * 3 + 'px';
-      star.style.height = star.style.width;
-      star.style.setProperty('--dur', (Math.random() * 5 + 3) + 's');
-      star.style.animationDelay = Math.random() * 5 + 's';
-      starsContainer.appendChild(star);
-    }
-
-    // 🔑 Tu configuración de Firebase
+    // 🔑 Tu configuración de Firebase (bermatmods)
     const firebaseConfig = {
       apiKey: "AIzaSyC1xrGdxOciN6qTaVRsKWsj_9-JPF0dn2U",
       authDomain: "bermatmods.firebaseapp.com",
@@ -186,58 +151,80 @@
     const db = firebase.database();
     const gameRef = db.ref('games/xo-anthzz-love');
 
-    let playerId = localStorage.getItem('playerId') || 'P' + Math.random().toString(36).substr(2, 9);
+    let playerId = localStorage.getItem('playerId') || 'P' + Math.random().toString(36).substr(2, 6);
     localStorage.setItem('playerId', playerId);
-
-    // Emojis personalizados
-    const SYMBOLS = { X: '❤️', O: '💙' };
 
     let gameState = {
       board: Array(9).fill(null),
       currentPlayer: 'X',
       winner: null,
-      players: { X: null, O: null }
+      players: { X: null, O: null },
+      createdAt: Date.now()
     };
+
+    const SYMBOLS = { X: '❤️', O: '✨' };
 
     function render() {
       const boardEl = document.getElementById('board');
       boardEl.innerHTML = '';
       gameState.board.forEach((cell, i) => {
         const div = document.createElement('div');
-        div.className = 'cell ' + (cell ? cell.toLowerCase() : '');
+        div.className = 'cell ' + (cell ? 'filled' : '');
         div.textContent = cell ? SYMBOLS[cell] : '';
-        div.onclick = () => makeMove(i);
+        if (!gameState.winner && !cell) {
+          div.onclick = () => makeMove(i);
+        }
         boardEl.appendChild(div);
       });
 
       const statusEl = document.getElementById('status');
+      statusEl.className = '';
+
       if (gameState.winner) {
         if (gameState.winner === 'tie') {
-          statusEl.textContent = '¡Empate, mi amor! 💫';
+          statusEl.textContent = '¡Empate! 🌈';
         } else {
-          const winnerEmoji = SYMBOLS[gameState.winner];
-          statusEl.textContent = `${winnerEmoji} ¡Ganaste, mi vida! 🌟`;
+          statusEl.textContent = `¡Ganó ${SYMBOLS[gameState.winner]}! 🎉`;
         }
+      } else if (!gameState.players.X || !gameState.players.O) {
+        statusEl.textContent = 'Esperando a tu amor... 💫';
+        statusEl.className = 'waiting';
       } else {
-        const currentEmoji = SYMBOLS[gameState.currentPlayer];
-        statusEl.textContent = `Turno de: ${currentEmoji}`;
+        const mySymbol = getMySymbol();
+        const opponentSymbol = mySymbol === 'X' ? 'O' : 'X';
+        if (gameState.currentPlayer === mySymbol) {
+          statusEl.textContent = `¡Tu turno! ${SYMBOLS[mySymbol]}`;
+        } else {
+          statusEl.textContent = `Turno de tu amor ${SYMBOLS[opponentSymbol]}... 💖`;
+        }
       }
+    }
+
+    function getMySymbol() {
+      if (gameState.players.X === playerId) return 'X';
+      if (gameState.players.O === playerId) return 'O';
+      return null;
     }
 
     function makeMove(index) {
       if (gameState.board[index] || gameState.winner) return;
 
-      if (!gameState.players.X) {
-        gameState.players.X = playerId;
-      } else if (!gameState.players.O) {
-        gameState.players.O = playerId;
+      const mySymbol = getMySymbol();
+      if (!mySymbol) {
+        // Asignar jugador si es la primera jugada
+        if (!gameState.players.X) {
+          gameState.players.X = playerId;
+        } else if (!gameState.players.O) {
+          gameState.players.O = playerId;
+        }
       }
 
-      const mySymbol = gameState.players.X === playerId ? 'X' : gameState.players.O === playerId ? 'O' : null;
-      if (mySymbol !== gameState.currentPlayer) return;
+      const currentMySymbol = getMySymbol();
+      if (currentMySymbol !== gameState.currentPlayer) return;
 
       gameState.board[index] = gameState.currentPlayer;
       checkWinner();
+
       if (!gameState.winner) {
         gameState.currentPlayer = gameState.currentPlayer === 'X' ? 'O' : 'X';
       }
@@ -246,12 +233,12 @@
     }
 
     function checkWinner() {
-      const win = [
+      const winPatterns = [
         [0,1,2],[3,4,5],[6,7,8],
         [0,3,6],[1,4,7],[2,5,8],
         [0,4,8],[2,4,6]
       ];
-      for (const [a,b,c] of win) {
+      for (const [a,b,c] of winPatterns) {
         if (gameState.board[a] && gameState.board[a] === gameState.board[b] && gameState.board[a] === gameState.board[c]) {
           gameState.winner = gameState.board[a];
           return;
@@ -273,13 +260,14 @@
     });
 
     document.getElementById('restart').onclick = () => {
-      const reset = {
+      const resetState = {
         board: Array(9).fill(null),
         currentPlayer: 'X',
         winner: null,
-        players: { X: null, O: null }
+        players: { X: null, O: null },
+        createdAt: Date.now()
       };
-      gameRef.set(reset);
+      gameRef.set(resetState);
     };
 
     render();
